@@ -1,14 +1,14 @@
-import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
-import About from "./components/About";
-import Education from "./components/Education";
-import Skills from "./components/Skills";
-import Projects from "./components/Projects";
-import Certifications from "./components/Certifications";
-import Experience from "./components/Experience";
-import GithubStats from "./components/GithubStats";
-import Contact from "./components/Contact";
-import Footer from "./components/Footer";
+import Navbar from "./Navbar";
+import Hero from "./Hero";
+import About from "./About";
+import Education from "./Education";
+import Skills from "./Skills";
+import Projects from "./Projects";
+import Certifications from "./Certifications";
+import Experience from "./Experience";
+import GithubStats from "./GithubStats";
+import Contact from "./Contact";
+import Footer from "./Footer";
 
 export default function App() {
   return (
