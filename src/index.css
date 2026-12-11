@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-white/5;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-base-950 text-ink-100 font-body antialiased;
+    background-image: theme("backgroundImage.grid-glow");
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight;
+  }
+
+  ::selection {
+    background: rgba(62, 130, 247, 0.35);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid #5EA1FF;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #070B14;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(#2563EB, #12B886);
+    border-radius: 8px;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply relative bg-white/[0.035] backdrop-blur-xl border border-white/[0.08] shadow-glass;
+  }
+
+  .glass-panel {
+    @apply glass rounded-2xl;
+  }
+
+  .section-shell {
+    @apply relative mx-auto w-full max-w-6xl px-6 sm:px-8 lg:px-10 py-24 sm:py-28;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.25em] text-emerald-400;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 font-body font-medium text-sm text-base-950 bg-gradient-to-r from-blue-400 to-emerald-400 shadow-glow-blue transition-all duration-300 hover:shadow-glow-emerald hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 font-body font-medium text-sm text-ink-100 border border-white/15 bg-white/[0.03] backdrop-blur-md transition-all duration-300 hover:border-blue-400/60 hover:bg-white/[0.06] hover:-translate-y-0.5;
+  }
+
+  .nav-link {
+    @apply relative font-mono text-xs uppercase tracking-widest text-ink-300 transition-colors duration-300 hover:text-ink-100;
+  }
+
+  .nav-link::after {
+    content: "";
+    @apply absolute -bottom-1.5 left-0 h-px w-0 bg-gradient-to-r from-blue-400 to-emerald-400 transition-all duration-300;
+  }
+
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
